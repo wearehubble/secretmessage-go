@@ -10,6 +10,11 @@ services:
     pull_policy: never
     container_name: secretmessage
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     depends_on:
       postgres:
         condition: service_healthy
@@ -29,6 +34,11 @@ services:
     image: postgres:17-alpine
     container_name: secretmessage-postgres
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       POSTGRES_USER: secretmessage
       POSTGRES_DB: secretmessage
